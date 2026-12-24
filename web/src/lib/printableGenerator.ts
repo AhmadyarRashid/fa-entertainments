@@ -16,7 +16,7 @@ export function downloadDataUrl(dataUrl: string, filename: string) {
  * crisp black-and-white uncolored outline for children to color!
  */
 export function downloadColoringWorksheet(
-  scene: "rocket" | "tree" | "castle",
+  scene: string,
   title: string,
   svgOutlineMarkup: string
 ) {
@@ -101,7 +101,8 @@ export function downloadColoringWorksheet(
  */
 export function downloadDotWorksheet(
   puzzleName: string,
-  dots: { n: number; x: number; y: number }[]
+  dots: { n: number; label?: string; x: number; y: number }[],
+  traceItems?: string[]
 ) {
   const canvas = document.createElement("canvas");
   canvas.width = 1240;
@@ -168,15 +169,23 @@ export function downloadDotWorksheet(
     ctx.fill();
 
     ctx.font = "bold 32px -apple-system, BlinkMacSystemFont, sans-serif";
-    ctx.fillText(String(d.n), px + 18, py + 10);
+    ctx.fillText(d.label || String(d.n), px + 18, py + 10);
   });
 
-  // Bottom Number Writing & Tracing Section (1 - 10)
+  // Bottom Writing & Tracing Section
+  const items =
+    traceItems && traceItems.length > 0
+      ? traceItems
+      : ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"];
+
   ctx.fillStyle = "#1D1D1F";
   ctx.font = "bold 32px -apple-system, BlinkMacSystemFont, sans-serif";
-  ctx.fillText("Practice Tracing Numbers 1 to 10:", 90, 1170);
+  ctx.fillText(
+    `Practice Tracing (${items[0]} to ${items[items.length - 1]}):`,
+    90,
+    1170
+  );
 
-  // Tracing baseline rows
   for (let row = 0; row < 2; row++) {
     const yBase = 1280 + row * 180;
     ctx.strokeStyle = "#AEAEB2";
@@ -202,13 +211,15 @@ export function downloadDotWorksheet(
     ctx.stroke();
 
     for (let col = 0; col < 5; col++) {
-      const num = row * 5 + col + 1;
+      const idx = row * 5 + col;
+      const val = items[idx];
+      if (!val) continue;
       const xPos = 150 + col * 210;
-      ctx.font = "bold 88px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.font = "bold 84px -apple-system, BlinkMacSystemFont, sans-serif";
       ctx.strokeStyle = "#8E8E93";
       ctx.lineWidth = 3;
       ctx.setLineDash([6, 6]);
-      ctx.strokeText(String(num), xPos, yBase - 8);
+      ctx.strokeText(val, xPos, yBase - 8);
       ctx.setLineDash([]);
     }
   }

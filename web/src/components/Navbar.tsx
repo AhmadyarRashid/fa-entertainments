@@ -12,7 +12,7 @@ interface NavbarProps {
 const NAV_LINKS = [
   { label: "Viral Reels", href: "#viral-reels" },
   { label: "Watch Live", href: "#cinema" },
-  { label: "Free Activities", href: "#playground" },
+  { label: "Kids Playground", href: "/playground" },
   { label: "Channels", href: "#worlds" },
   { label: "Custom Studio", href: "#custom-studio" },
   { label: "Apps", href: "#apps" },

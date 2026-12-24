@@ -705,11 +705,17 @@ export default function StudioLanding() {
                       Free
                     </span>
                     <a
-                      href="#playground"
+                      href={
+                        product.id === "prod-free-coloring"
+                          ? "/playground/coloring"
+                          : product.id === "prod-coloring-book"
+                            ? "/playground/dots"
+                            : "/playground/status"
+                      }
                       className="inline-flex items-center gap-1.5 rounded-full bg-[#1D1D1F] px-5 py-2.5 text-[13px] font-medium text-white transition hover:bg-[#0071E3]"
                     >
                       <Download className="h-3.5 w-3.5" />
-                      Open Free Studio
+                      Open 1,020+ Free
                     </a>
                   </div>
                 </div>
