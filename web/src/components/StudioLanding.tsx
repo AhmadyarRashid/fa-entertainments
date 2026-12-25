@@ -6,7 +6,6 @@ import {
   ArrowUpRight,
   Check,
   Download,
-  Flame,
   Globe,
   Heart,
   Instagram,
@@ -21,10 +20,13 @@ import {
   BookOpen,
   CreditCard,
   Building2,
+  Eye,
+  TrendingUp,
 } from "lucide-react";
 import {
   BRAND,
   DIGITAL_PRODUCTS,
+  MAGICAL_LAUGH_POSTERS,
   MOBILE_APPS,
   SERVICE_PACKAGES,
   STUDIO_WORLDS,
@@ -39,6 +41,9 @@ import { InteractiveStudio } from "./InteractiveStudio";
 
 export default function StudioLanding() {
   const [audienceTab, setAudienceTab] = useState<"b2b" | "b2c">("b2b");
+  const [reelsTab, setReelsTab] = useState<"when-hearts-return" | "magical-laugh-world">(
+    "when-hearts-return"
+  );
   const [activeAppId, setActiveAppId] = useState<
     "miniworld-kids" | "hearts-daily" | "story-creator"
   >("miniworld-kids");
@@ -214,8 +219,8 @@ export default function StudioLanding() {
               <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-black/[0.07] bg-white/85 px-4.5 py-2 text-[13px] font-medium text-[#1D1D1F]/85 shadow-sm backdrop-blur-md">
                 <span className="animate-pulse-soft h-2 w-2 rounded-full bg-[#E87A3E]" />
                 <span>
-                  <strong className="text-[#1D1D1F]">810K+ Views</strong> Across
-                  Our Viral Stories • Top Reel{" "}
+                  <strong className="text-[#1D1D1F]">860K+ Views</strong> Across
+                  3 Original Worlds • Top Reel{" "}
                   <strong className="text-[#E87A3E]">217K</strong>
                 </span>
               </div>
@@ -255,51 +260,52 @@ export default function StudioLanding() {
           {/* Animated Real Viewer Milestones */}
           <Reveal delay={140}>
             <div className="mt-16 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
-              <div className="apple-card flex flex-col items-center justify-center px-6 py-7 text-center">
-                <div className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold uppercase tracking-[0.08em] text-[#E87A3E]">
-                  <Flame className="h-3.5 w-3.5 fill-current" />
-                  Total Viral Reach
+              <div className="apple-card flex flex-col items-center justify-center border-amber-500/20 bg-gradient-to-b from-[#FFFBF5] to-white px-6 py-7 text-center">
+                <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/12 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.08em] text-[#D96B27]">
+                  <TrendingUp className="h-3.5 w-3.5" />
+                  Total Views
                 </div>
-                <div className="mt-2 text-[36px] font-semibold tracking-[-0.035em] text-[#1D1D1F] sm:text-[42px]">
-                  <AnimatedCounter target={810} suffix="K+" />
+                <div className="mt-3 bg-gradient-to-r from-[#E87A3E] via-[#F59E0B] to-[#D97706] bg-clip-text text-[40px] font-bold leading-none tracking-[-0.04em] text-transparent tabular-nums sm:text-[48px]">
+                  <AnimatedCounter target={860} suffix="K+" />
                 </div>
-                <p className="mt-1 text-[13px] text-[#6E6E73]">
+                <p className="mt-2 text-[13px] font-medium text-[#6E6E73]">
                   Verified Instagram Reel Views
                 </p>
               </div>
 
-              <div className="apple-card flex flex-col items-center justify-center px-6 py-7 text-center">
-                <div className="text-[11.5px] font-semibold uppercase tracking-[0.08em] text-[#0071E3]">
-                  #1 Viral Film
+              <div className="apple-card flex flex-col items-center justify-center border-sky-500/20 bg-gradient-to-b from-[#F5FAFF] to-white px-6 py-7 text-center">
+                <div className="inline-flex items-center gap-1.5 rounded-full bg-[#0071E3]/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.08em] text-[#0071E3]">
+                  <Eye className="h-3.5 w-3.5" />
+                  #1 Viral Reel
                 </div>
-                <div className="mt-2 text-[36px] font-semibold tracking-[-0.035em] text-[#1D1D1F] sm:text-[42px]">
+                <div className="mt-3 bg-gradient-to-r from-[#0071E3] to-[#30B0C7] bg-clip-text text-[40px] font-bold leading-none tracking-[-0.04em] text-transparent tabular-nums sm:text-[48px]">
                   <AnimatedCounter target={217} suffix="K" />
                 </div>
-                <p className="mt-1 text-[13px] text-[#6E6E73]">
+                <p className="mt-2 text-[13px] font-medium text-[#6E6E73]">
                   Views on &ldquo;SIGN&rdquo; Alone
                 </p>
               </div>
 
               <div className="apple-card flex flex-col items-center justify-center px-6 py-7 text-center">
-                <div className="text-[11.5px] font-semibold uppercase tracking-[0.08em] text-emerald-600">
+                <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.08em] text-emerald-700">
                   Original Worlds
                 </div>
-                <div className="mt-2 text-[36px] font-semibold tracking-[-0.035em] text-[#1D1D1F] sm:text-[42px]">
-                  <AnimatedCounter target={2} />
+                <div className="mt-3 text-[40px] font-bold leading-none tracking-[-0.04em] text-[#1D1D1F] tabular-nums sm:text-[48px]">
+                  <AnimatedCounter target={3} />
                 </div>
-                <p className="mt-1 text-[13px] text-[#6E6E73]">
-                  When Hearts Return &amp; Mini World
+                <p className="mt-2 text-[13px] font-medium text-[#6E6E73]">
+                  Hearts, Mini World &amp; Laugh World
                 </p>
               </div>
 
               <div className="apple-card flex flex-col items-center justify-center px-6 py-7 text-center">
-                <div className="text-[11.5px] font-semibold uppercase tracking-[0.08em] text-purple-600">
+                <div className="inline-flex items-center gap-1.5 rounded-full bg-purple-500/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.08em] text-purple-700">
                   Coming Soon
                 </div>
-                <div className="mt-2 text-[36px] font-semibold tracking-[-0.035em] text-[#1D1D1F] sm:text-[42px]">
+                <div className="mt-3 text-[40px] font-bold leading-none tracking-[-0.04em] text-[#1D1D1F] tabular-nums sm:text-[48px]">
                   <AnimatedCounter target={3} />
                 </div>
-                <p className="mt-1 text-[13px] text-[#6E6E73]">
+                <p className="mt-2 text-[13px] font-medium text-[#6E6E73]">
                   iPhone &amp; Android Family Apps
                 </p>
               </div>
@@ -319,34 +325,88 @@ export default function StudioLanding() {
                   Most-Watched on Instagram
                 </div>
                 <h2 className="mt-3 text-[36px] font-semibold leading-[1.06] tracking-[-0.03em] text-[#1D1D1F] sm:text-[50px]">
-                  Stories that moved hundreds of thousands.
+                  {reelsTab === "when-hearts-return"
+                    ? "Stories that moved hundreds of thousands."
+                    : "Meet Ali × Sara — 3D couple comedy."}
                 </h2>
                 <p className="mt-4 text-[17px] leading-relaxed text-[#6E6E73]">
-                  Real viral hits from{" "}
-                  <strong className="text-[#1D1D1F]">@when_hearts_return</strong>
-                  —led by <strong>SIGN (217K)</strong>,{" "}
-                  <strong>LEFTOVERS (169K)</strong>,{" "}
-                  <strong>THE CLEANER (148K)</strong>, and{" "}
-                  <strong>SECOND OPINION (138K)</strong>.
+                  {reelsTab === "when-hearts-return" ? (
+                    <>
+                      Real viral hits from{" "}
+                      <strong className="text-[#1D1D1F]">
+                        @when_hearts_return
+                      </strong>
+                      —led by <strong>SIGN (217K)</strong>,{" "}
+                      <strong>LEFTOVERS (169K)</strong>,{" "}
+                      <strong>THE CLEANER (148K)</strong>, and{" "}
+                      <strong>SECOND OPINION (138K)</strong>.
+                    </>
+                  ) : (
+                    <>
+                      Relatable 3D animated couple comedy from{" "}
+                      <strong className="text-[#1D1D1F]">
+                        @magicallaughworld
+                      </strong>
+                      —42+ Reels starring <strong>Ali × Sara</strong> led by{" "}
+                      <strong>Ice Cream Date (18.7K)</strong>,{" "}
+                      <strong>GERMS ATTACK! (7.3K)</strong> &amp;{" "}
+                      <strong>ROAD TRIP!</strong>
+                    </>
+                  )}
                 </p>
+
+                {/* Apple Segmented Channel Switcher for Real Instagram Posters */}
+                <div className="mt-7 inline-flex flex-wrap rounded-full bg-[#E5E5EA] p-1">
+                  <button
+                    type="button"
+                    onClick={() => setReelsTab("when-hearts-return")}
+                    className={`rounded-full px-5 py-2.5 text-[13.5px] font-semibold transition-all cursor-pointer ${
+                      reelsTab === "when-hearts-return"
+                        ? "bg-white text-[#1D1D1F] shadow-sm"
+                        : "text-[#6E6E73] hover:text-[#1D1D1F]"
+                    }`}
+                  >
+                    When Hearts Return (217K)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setReelsTab("magical-laugh-world")}
+                    className={`rounded-full px-5 py-2.5 text-[13.5px] font-semibold transition-all cursor-pointer ${
+                      reelsTab === "magical-laugh-world"
+                        ? "bg-white text-[#1D1D1F] shadow-sm"
+                        : "text-[#6E6E73] hover:text-[#1D1D1F]"
+                    }`}
+                  >
+                    Magical Laugh World • Ali × Sara
+                  </button>
+                </div>
               </div>
 
               <a
-                href="https://www.instagram.com/when_hearts_return/reels/"
+                href={
+                  reelsTab === "when-hearts-return"
+                    ? "https://www.instagram.com/when_hearts_return/reels/"
+                    : "https://www.instagram.com/magicallaughworld/reels/"
+                }
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex w-fit items-center gap-2 rounded-full bg-[#1D1D1F] px-6 py-3.5 text-[14px] font-medium text-white transition hover:bg-pink-600"
               >
                 <Instagram className="h-4 w-4" />
-                Watch All Reels on Instagram
+                {reelsTab === "when-hearts-return"
+                  ? "Watch @when_hearts_return"
+                  : "Watch @magicallaughworld"}
                 <ArrowUpRight className="h-4 w-4" />
               </a>
             </div>
           </Reveal>
 
-          {/* 6 Real Cropped Pixar-Grade Posters from Desktop Screenshots */}
+          {/* 6 Real Cropped Pixar-Grade Posters */}
           <div className="mt-14 grid grid-cols-2 gap-5 sm:gap-7 lg:grid-cols-3">
-            {VIRAL_INSTAGRAM_POSTERS.map((reel, idx) => (
+            {(reelsTab === "when-hearts-return"
+              ? VIRAL_INSTAGRAM_POSTERS
+              : MAGICAL_LAUGH_POSTERS
+            ).map((reel, idx) => (
               <Reveal key={reel.id} delay={(idx % 3) * 90}>
                 <a
                   href={reel.instagramUrl}
@@ -354,32 +414,30 @@ export default function StudioLanding() {
                   rel="noreferrer"
                   className="group relative block overflow-hidden rounded-[28px] bg-[#14141A] shadow-[0_18px_46px_-16px_rgba(0,0,0,0.22)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 hover:shadow-[0_32px_68px_-18px_rgba(0,0,0,0.32)]"
                 >
-                  <div className="aspect-[552/768] w-full overflow-hidden">
+                  <div className="aspect-[544/722] w-full overflow-hidden bg-[#0F0F14]">
                     <img
                       src={reel.poster}
                       alt={`${reel.title} — ${reel.views}`}
-                      className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+                      className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                     />
                   </div>
 
-                  {/* Subtle Top Glass Views Pill */}
-                  <div className="absolute left-3.5 top-3.5 inline-flex items-center gap-1.5 rounded-full bg-black/65 px-3.5 py-1.5 text-[12px] font-semibold text-white backdrop-blur-md">
-                    <Flame className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-                    {reel.views}
-                  </div>
-
-                  {/* Subtle Bottom Hover Bar */}
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent p-4 pt-12 sm:p-5">
+                  {/* Clean Bottom Overlay Bar with Prominent, Professional Views Pill */}
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/95 via-black/65 to-transparent p-4 pt-16 sm:p-5">
+                    <div className="mb-2.5 flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#E87A3E] to-[#F59E0B] px-3.5 py-1 text-[13px] font-bold tracking-[-0.01em] text-white tabular-nums shadow-[0_6px_20px_rgba(232,122,62,0.45)]">
+                        <Eye className="h-3.5 w-3.5 stroke-[2.4]" />
+                        {reel.views}
+                      </span>
+                      <span className="text-[11px] font-medium text-white/75">
+                        {reel.handle}
+                      </span>
+                    </div>
                     <div className="flex items-center justify-between gap-2">
-                      <div>
-                        <div className="text-[11px] font-medium text-white/70">
-                          {reel.handle}
-                        </div>
-                        <div className="text-[16px] font-semibold tracking-[-0.015em] text-white sm:text-[18px]">
-                          {reel.title}
-                        </div>
+                      <div className="text-[17px] font-semibold tracking-[-0.02em] text-white sm:text-[19px]">
+                        {reel.title}
                       </div>
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/90 text-[#1D1D1F] transition-transform duration-300 group-hover:scale-110">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-[#1D1D1F] shadow-md transition-transform duration-300 group-hover:scale-110">
                         <ArrowUpRight className="h-4 w-4" />
                       </span>
                     </div>
@@ -422,77 +480,80 @@ export default function StudioLanding() {
                 Our Channels
               </p>
               <h2 className="mt-3 text-[36px] font-semibold leading-[1.08] tracking-[-0.03em] text-[#1D1D1F] sm:text-[48px]">
-                Two loved worlds under {BRAND.name}.
+                Three loved worlds under {BRAND.name}.
               </h2>
             </div>
           </Reveal>
 
-          <div className="mt-14 grid gap-9 lg:grid-cols-2">
+          <div className="mt-14 grid gap-8 lg:grid-cols-3">
             {STUDIO_WORLDS.map((world, idx) => {
               const liveBrand = channelBranding[world.id];
               const logoSrc = liveBrand?.avatarUrl || world.image;
 
               return (
-                <Reveal key={world.id} delay={idx * 120}>
+                <Reveal key={world.id} delay={idx * 100}>
                   <article className="apple-card flex h-full flex-col overflow-hidden p-4">
                     <div className="relative aspect-[16/11] w-full overflow-hidden rounded-[24px] bg-[#14141A]">
                       <img
                         src={logoSrc}
-                        alt={`${world.name} official YouTube logo`}
+                        alt={`${world.name} official channel logo`}
                         referrerPolicy="no-referrer"
                         className="h-full w-full object-cover object-center transition-transform duration-700 hover:scale-[1.04]"
                       />
-                      <div className="absolute left-4 top-4">
+                      <div className="absolute left-3.5 top-3.5">
                         <span
-                          className={`inline-flex items-center rounded-full border bg-white/92 px-3.5 py-1 text-[12px] font-semibold backdrop-blur-md ${world.badgeColor}`}
+                          className={`inline-flex items-center gap-1.5 rounded-full border bg-white/95 px-3.5 py-1.5 text-[12px] font-bold shadow-sm backdrop-blur-md tabular-nums ${world.badgeColor}`}
                         >
+                          <Eye className="h-3.5 w-3.5" />
                           {world.viralHighlight}
                         </span>
                       </div>
                     </div>
 
-                    <div className="flex flex-1 flex-col p-6 sm:p-7">
-                      <h3 className="text-[28px] font-semibold leading-tight tracking-[-0.025em] text-[#1D1D1F]">
+                    <div className="flex flex-1 flex-col p-5 sm:p-6">
+                      <h3 className="text-[24px] font-semibold leading-tight tracking-[-0.025em] text-[#1D1D1F]">
                         {world.name}
                       </h3>
-                      <p className="mt-1 text-[15px] font-medium text-[#6E6E73]">
+                      <p className="mt-1 text-[14px] font-medium text-[#6E6E73]">
                         {world.tagline}
                       </p>
 
-                      <p className="mt-4 text-[15.5px] leading-[1.7] text-[#424245]">
+                      <p className="mt-3.5 text-[14.5px] leading-[1.65] text-[#424245]">
                         {world.description}
                       </p>
 
-                      <div className="mt-6 flex flex-wrap gap-2">
+                      <div className="mt-5 flex flex-wrap gap-1.5">
                         {world.featuredTitles.map((title) => (
                           <span
                             key={title}
-                            className="rounded-full bg-[#F5F5F7] px-3.5 py-1.5 text-[12.5px] font-medium text-[#1D1D1F]"
+                            className="rounded-full bg-[#F5F5F7] px-3 py-1 text-[12px] font-medium text-[#1D1D1F]"
                           >
                             {title}
                           </span>
                         ))}
                       </div>
 
-                      <div className="mt-auto flex flex-wrap items-center gap-3 pt-8">
+                      <div className="mt-auto flex flex-wrap items-center gap-2.5 pt-7">
                         <a
                           href={world.instagramUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-2 rounded-full bg-[#1D1D1F] px-5 py-2.5 text-[13.5px] font-medium text-white transition hover:bg-pink-600"
+                          className="inline-flex items-center gap-1.5 rounded-full bg-[#1D1D1F] px-4 py-2 text-[13px] font-medium text-white transition hover:bg-pink-600"
                         >
-                          <Instagram className="h-4 w-4" />
+                          <Instagram className="h-3.5 w-3.5" />
                           {world.instagramHandle}
                         </a>
-                        <a
-                          href={world.youtubeUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-5 py-2.5 text-[13.5px] font-medium text-[#1D1D1F] transition hover:border-black/25"
-                        >
-                          <Youtube className="h-4 w-4 text-red-600" />
-                          {world.youtubeHandle}
-                        </a>
+                        {world.youtubeUrl && world.youtubeHandle && (
+                          <a
+                            href={world.youtubeUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-white px-4 py-2 text-[13px] font-medium text-[#1D1D1F] transition hover:border-black/25"
+                          >
+                            <Youtube className="h-3.5 w-3.5 text-red-600" />
+                            YouTube
+                          </a>
+                        )}
                         {world.id === "when-hearts-return" && (
                           <button
                             type="button"
@@ -500,7 +561,7 @@ export default function StudioLanding() {
                               setStoryStatus({ loading: false });
                               setStoryModalOpen(true);
                             }}
-                            className="ml-auto inline-flex items-center gap-1 text-[13.5px] font-semibold text-[#0071E3] hover:underline cursor-pointer"
+                            className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#0071E3] hover:underline cursor-pointer"
                           >
                             Submit Story
                             <ArrowRight className="h-3.5 w-3.5" />
@@ -1022,6 +1083,16 @@ export default function StudioLanding() {
                     className="hover:text-[#1D1D1F]"
                   >
                     IG • @babyminiworld1
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://www.instagram.com/magicallaughworld/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="hover:text-[#1D1D1F]"
+                  >
+                    IG • @magicallaughworld
                   </a>
                 </li>
                 <li>

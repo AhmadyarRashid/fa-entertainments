@@ -55,7 +55,10 @@ export function VideoTheater({
   const [addForm, setAddForm] = useState({
     url: "",
     title: "",
-    worldId: "when-hearts-return" as "when-hearts-return" | "baby-mini-world",
+    worldId: "when-hearts-return" as
+      | "when-hearts-return"
+      | "baby-mini-world"
+      | "magical-laugh-world",
     viewsLabel: "",
   });
   const [addError, setAddError] = useState("");
@@ -181,13 +184,17 @@ export function VideoTheater({
     const worldName =
       addForm.worldId === "when-hearts-return"
         ? "When Hearts Return"
-        : "Baby Mini World";
+        : addForm.worldId === "magical-laugh-world"
+          ? "Magical Laugh World"
+          : "Baby Mini World";
 
     const fallbackThumb =
       parsed.platform === "instagram"
         ? addForm.worldId === "when-hearts-return"
           ? "/images/reels/sign.jpg"
-          : "/images/baby-mini-world.jpg"
+          : addForm.worldId === "magical-laugh-world"
+            ? "/images/magicallaugh/park-walk.jpg"
+            : "/images/baby-mini-world.jpg"
         : parsed.thumbnail;
 
     const newVideo: VideoCatalogItem = {
@@ -643,7 +650,8 @@ export function VideoTheater({
                         ...addForm,
                         worldId: e.target.value as
                           | "when-hearts-return"
-                          | "baby-mini-world",
+                          | "baby-mini-world"
+                          | "magical-laugh-world",
                       })
                     }
                     className="w-full rounded-2xl border border-black/10 bg-[#FBFBFD] px-4 py-3 text-[14px] outline-none"
@@ -653,6 +661,9 @@ export function VideoTheater({
                     </option>
                     <option value="baby-mini-world">
                       Baby Mini World (Mini &amp; Bobo)
+                    </option>
+                    <option value="magical-laugh-world">
+                      Magical Laugh World (Ali × Sara)
                     </option>
                   </select>
                 </div>

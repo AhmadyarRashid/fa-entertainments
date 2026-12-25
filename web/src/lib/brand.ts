@@ -1,5 +1,5 @@
 export interface StudioWorld {
-  id: "when-hearts-return" | "baby-mini-world";
+  id: "when-hearts-return" | "baby-mini-world" | "magical-laugh-world";
   name: string;
   tagline: string;
   category: string;
@@ -8,8 +8,8 @@ export interface StudioWorld {
   badgeColor: string;
   instagramUrl: string;
   instagramHandle: string;
-  youtubeUrl: string;
-  youtubeHandle: string;
+  youtubeUrl?: string;
+  youtubeHandle?: string;
   viralHighlight: string;
   featuredTitles: string[];
 }
@@ -28,7 +28,7 @@ export interface VideoCatalogItem {
   id: string;
   platform: "youtube" | "instagram";
   videoId: string;
-  worldId: "when-hearts-return" | "baby-mini-world";
+  worldId: "when-hearts-return" | "baby-mini-world" | "magical-laugh-world";
   worldName: string;
   title: string;
   series: string;
@@ -87,7 +87,7 @@ export const BRAND = {
   parentCompany: "FA Entertainments",
   tagline: "Stories that stay. Worlds that wonder.",
   subTagline:
-    "Home of When Hearts Return and Baby Mini World (Mini & Bobo)—original animated stories, kids learning adventures, and bespoke brand cinema watched by over 810K+ viewers.",
+    "Home of When Hearts Return, Baby Mini World (Mini & Bobo), and Magical Laugh World (Ali × Sara)—original animated stories, couple comedy, kids learning, and bespoke brand cinema watched by over 860K+ viewers.",
   email: "partnerships@fabloryn.com",
   location: "Streaming Globally",
   paymentNote:
@@ -152,6 +152,64 @@ export const VIRAL_INSTAGRAM_POSTERS: ViralReelPoster[] = [
   },
 ];
 
+// Real 3D Couple Comedy Posters extracted from @magicallaughworld (Ali × Sara)
+export const MAGICAL_LAUGH_POSTERS: ViralReelPoster[] = [
+  {
+    id: "mlw-park-walk",
+    title: "ICE CREAM DATE",
+    hook: "Ali × Sara sunny stroll...",
+    views: "18.7K Views",
+    poster: "/images/magicallaugh/park-walk.jpg",
+    handle: "@magicallaughworld",
+    instagramUrl: "https://www.instagram.com/p/DgXRjwlhZBA/",
+  },
+  {
+    id: "mlw-germs-attack",
+    title: "GERMS ATTACK!",
+    hook: "Kitchen clean-up comedy...",
+    views: "7.3K Views",
+    poster: "/images/magicallaugh/germs-attack.jpg",
+    handle: "@magicallaughworld",
+    instagramUrl: "https://www.instagram.com/p/DgNSbIPhjDe/",
+  },
+  {
+    id: "mlw-nothing-to-wear",
+    title: "NOTHING TO WEAR?!",
+    hook: "Full closet, zero outfits...",
+    views: "5.6K Views",
+    poster: "/images/magicallaugh/nothing-to-wear.jpg",
+    handle: "@magicallaughworld",
+    instagramUrl: "https://www.instagram.com/p/DgSFFRqhMbD/",
+  },
+  {
+    id: "mlw-road-trip",
+    title: "ROAD TRIP!",
+    hook: "Ali & Sara hit the highway...",
+    views: "4.3K Views",
+    poster: "/images/magicallaugh/road-trip.jpg",
+    handle: "@magicallaughworld",
+    instagramUrl: "https://www.instagram.com/p/DgKps_zhUZm/",
+  },
+  {
+    id: "mlw-never-eat-first",
+    title: "NEVER EAT FIRST!",
+    hook: "Relatable couple moment...",
+    views: "2.9K Views",
+    poster: "/images/magicallaugh/never-eat-first.jpg",
+    handle: "@magicallaughworld",
+    instagramUrl: "https://www.instagram.com/p/DfoL54FBWWq/",
+  },
+  {
+    id: "mlw-winter-love",
+    title: "WINTER LOVE",
+    hook: "Cozy flowers & smiles...",
+    views: "2.6K Views",
+    poster: "/images/magicallaugh/winter-love.jpg",
+    handle: "@magicallaughworld",
+    instagramUrl: "https://www.instagram.com/p/DfrItq6Bvd-/",
+  },
+];
+
 export const STUDIO_WORLDS: StudioWorld[] = [
   {
     id: "when-hearts-return",
@@ -184,6 +242,20 @@ export const STUDIO_WORLDS: StudioWorld[] = [
     youtubeHandle: "@MiniWorld-journey",
     viralHighlight: "Mini & Bobo Series",
     featuredTitles: ["Good Habits", "Alphabet A–Z", "Shapes & Colors"],
+  },
+  {
+    id: "magical-laugh-world",
+    name: "Magical Laugh World",
+    tagline: "Ali × Sara — Relatable 3D couple comedy.",
+    category: "3D Animated Couple Comedy",
+    description:
+      "Playful, warm 3D couple comedy starring Ali & Sara—everyday relationship humor, road trips, cozy winter romance, and viral relatable moments across 42+ Reels.",
+    image: "/images/magicallaugh/logo.jpg",
+    badgeColor: "bg-pink-500/12 text-pink-800 border-pink-500/20",
+    instagramUrl: "https://www.instagram.com/magicallaughworld/",
+    instagramHandle: "@magicallaughworld",
+    viralHighlight: "18.7K Top Reel • 42+ Reels",
+    featuredTitles: ["Ice Cream Date • 18.7K", "GERMS ATTACK!", "ROAD TRIP!"],
   },
 ];
 
